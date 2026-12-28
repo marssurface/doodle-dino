@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#77d4fa"/><stop offset=".69" stop-color="#bcefff"/><stop offset="1" stop-color="#fffade"/></linearGradient>
+  <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#94ce78"/><stop offset=".65" stop-color="#bde478"/><stop offset="1" stop-color="#dbed7b"/></linearGradient>
+  <linearGradient id="dusk" x2="0" y2="1"><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  <mask id="fade"><rect width="1200" height="340" fill="url(#dusk)"/></mask>
+  <g id="tree">
+   <path d="M-4 0l-3-65h13L5 0" fill="#956439"/>
+   <path d="M-12-25C-65-24-44-70-37-77C-32-127 28-134 35-82C54-67 52-19 16-24Z" fill="#4fa675"/>
+   <path d="M-36-48Q-54-71-30-91C-20-128 27-125 32-84Q47-50 18-54Q1-35-12-50Q-30-40-36-48" fill="#83c85b"/>
+   <path d="M-34-81Q-17-125 12-108Q-7-108-9-89Q-15-92-34-81" fill="#c3e870"/>
+   <circle cx="-21" cy="-65" r="4" fill="#dfed84"/><circle cx="13" cy="-95" r="4" fill="#def384"/>
+  </g>
+  <g id="woods"><use href="#tree" transform="translate(100 302) scale(.76)"/><use href="#tree" transform="translate(155 300) scale(.45 .57)"/><use href="#tree" transform="translate(33 308) scale(1.35)"/><use href="#tree" transform="translate(340 307) scale(.39)"/>
+   <path d="M0 311v-59q18-25 45-7q27-11 52 22q17-18 44 4q42-12 55 18q27-20 55 13l-7 9" fill="#70bb55"/>
+   <path d="M0 314v-47q45-15 60 9q35-19 55 17q27-20 53 11q12-15 48-1v10" fill="#a2d843"/>
+  </g>
+ </defs>
+ <g mask="url(#fade)">
+  <rect width="1200" height="340" fill="url(#sky)"/>
+  <path fill="#8ed1bb" d="M0 290Q75 177 193 231Q302 135 420 251Q531 189 623 272Q734 176 812 228Q1000 92 1200 225V338H0Z"/>
+  <path fill="#a2d9a5" d="M0 230Q156 163 292 260Q385 211 451 266Q516 213 659 276Q776 229 886 251Q1003 179 1200 252V340H0Z"/>
+  <path fill="url(#hill)" d="M0 275Q170 202 379 274Q502 241 601 289Q660 288 713 266Q797 231 885 272Q1038 211 1200 280V340H0Z"/>
+  <path fill="#fbf5ba" d="M0 319Q210 257 490 301Q610 321 738 290Q964 277 1200 312V340H0Z" opacity=".45"/>
+  <path fill="#72dcd4" d="M637 287Q542 286 610 296Q633 303 523 312L496 340H683Q691 320 641 315Q605 314 658 303Q690 292 612 292Z"/>
+  <use href="#woods"/><use href="#woods" transform="translate(1200 11) scale(-1 1)"/>
+  <path fill="none" stroke-linecap="round" stroke="#fbfff9" stroke-width="3" d="M566 319l38-5m7-12h21m-4 26h31"/>
+ </g>
+</svg>

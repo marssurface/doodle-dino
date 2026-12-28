@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#fff9e6"><title>画里有个世界 · 纸上小恐龙</title>
+<link rel="stylesheet" href="style.css?v=8.0.0">
+<link rel="stylesheet" href="magic.css?v=8.0.0"><link rel="stylesheet" href="land.css?v=8.0.0"></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="pencil" viewBox="0 0 24 24"><path d="m3 21 1.3-5.6L17 2.8a2.25 2.25 0 0 1 3.2 0l1 1a2.3 2.3 0 0 1 0 3.2L8.5 19.7Z" fill="#ffc442"/><path d="m14.5 5.4 4.1 4.1M4.3 15.4l4.2 4.3M8 15 16 7"/></symbol>
+<symbol id="eraser" viewBox="0 0 24 24"><path d="m3 13 10-10q1-1 2.4 0l5.5 5.5q1.2 1.3 0 2.6L11 21H8l-5-5q-1.5-1.5 0-3" fill="#ffad9d"/><path d="m3 13 4-4 8.4 7.6L11 21H8l-5-5q-1.5-1.5 0-3" fill="#fff"/><path d="M11 21h10"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10A8.55 8.55 0 1 1 5 17M3 4v6h6"/></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><path d="M9 4h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2h3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9q3 3 0 6M19 5q6 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13 1 5 5m-5 0 5-5"/></symbol>
+<symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.6 2.6Q12 12.5 12 14M12 17h.01"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m4 18 6-7 5 5 2-2 4 4"/><circle cx="16" cy="8" r="1.5"/></symbol>
+<symbol id="foot" viewBox="0 0 40 40"><g fill="#367948" stroke="none" transform="rotate(-20 20 20)"><ellipse cx="9" cy="14" rx="4.2" ry="6.4"/><ellipse cx="20" cy="9" rx="4.4" ry="7"/><ellipse cx="31" cy="14" rx="4.2" ry="6.4"/><path d="M7 28Q19 6 33 28Q37 39 21 36Q1 39 7 28"/></g></symbol>
+</svg>
+<main>
+<video muted playsinline autoplay></video><canvas id="paper"></canvas>
+<canvas id="game" aria-label="从河的一边画到另一边，小恐龙就会沿着桥过河。"></canvas>
+<header><button id="map" aria-haspopup="dialog" aria-label="切换场景"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8 11 4l10 4 9-4v20l-9 4-10-4-9 4Z" fill="#f9da71" stroke="#395d40" stroke-width="2.4"/><path d="M11 5v18l10 4V9" fill="#9eda78" stroke="#395d40"/><path d="M18 20S9 10 14 5Q18 0 23 5Q27 11 18 20Z" fill="#ff826a" stroke="#88402e"/><circle cx="18" cy="9" r="2.4" fill="white" stroke="none"/></svg><span id="placeName">小河草地</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6" stroke-width="3"/></svg></button><h1><svg><use href="#foot"/></svg>画里有个世界</h1>
+<div><button id="ideas"><svg viewBox="0 0 24 24"><path d="M8 16c0-2-3.5-3-3.5-7a7.5 7.5 0 1115 0c0 4-3.5 5-3.5 7Z" fill="#ffda68"/><path d="M9 19h6m-5 3h4m-2-6v-5l-2-2m2 2 2-2"/></svg><span>灵感</span></button><button id="audio" aria-label="关闭音效"><svg><use href="#sound"/></svg></button><button id="free" hidden>自由画</button></div></header><aside id="paths" aria-label="场景往返"><button></button><button></button></aside>
+<div id="prompt" role="status"><svg><use href="#pencil"/></svg><b id="msg">在天上画个圈，暖暖这颗蛋</b></div>
+<div id="win" hidden><h2>吃到苹果啦！</h2><div class="replay"><button id="again"><svg><use href="#reset"/></svg>再玩一次</button><button id="next">换个故事</button></div></div>
+<nav>
+<button id="pen" aria-pressed="true"><svg><use href="#pencil"/></svg><span>画桥</span></button>
+<button id="floatTool" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 19q8 5 1 8t0 4" stroke="#844739"/><path d="M14 17l-3 4h7l-3-4" fill="#fa6854" stroke="#943848"/><path d="M15 19C5 15 3 2 15 2s10 13 0 17Z" fill="#ff716c" stroke="#943848"/><path d="M10 9q0-3 3-3" stroke="white"/><path d="M24 14l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z" fill="#ffe26a" stroke="#9b5b2f" stroke-width="1.3"/></svg>气球</button>
+<button id="wand"><svg viewBox="0 0 32 32"><path d="M3 25L20 8l4 4L7 29Z" fill="#ac8dff" stroke="#553279"/><path d="M22 2l3 5 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1Z" fill="#ffd842" stroke="#a96523"/><path d="M6 5v7M2.5 8.5h7M23 23v6m-3-3h6" stroke="#bf6826"/></svg><span>魔法</span></button>
+<button id="rub" aria-pressed="false"><svg><use href="#eraser"/></svg>橡皮</button>
+<button id="resetBtn"><svg><use href="#reset"/></svg>重来</button>
+<i></i>
+<button id="mode"><svg><use href="#cam"/></svg><span>纸上模式</span></button>
+</nav>
+<button id="onAir" hidden>感应中</button>
+</main>
+<dialog><button id="closeBtn" aria-label="关闭"><svg><use href="#close"/></svg></button>
+<div id="how"><div id="magicHelp"><h2>画里有个世界</h2><p>在草地多画几颗蛋，再画个太阳，它们就会一起孵化。左上角的地图可以换场景。用画笔从恐龙、小鲸鱼或猫头鹰身上画出一条路，它就会跟着走。</p>
+<div class="ideas">
+<div><svg viewBox="0 0 52 48"><path d="M11 18 25 43 38 21M25 43 24 13" stroke="#885541" stroke-width="2"/><ellipse cx="11" cy="16" rx="9" ry="11" fill="#ff7669"/><ellipse cx="38" cy="16" rx="10" ry="12" fill="#7aceff"/><ellipse cx="24" cy="12" rx="9" ry="11" fill="#ffce45"/></svg><b>一起坐气球</b><span>选「气球」，点空白处或画圈。把几个气球拖给同一只恐龙，拖着飞，松手悬停。轻点气球就能解开。</span></div>
+<div><svg viewBox="0 0 52 48"><path d="M2 37q25 10 48 0" stroke="#7da839" stroke-width="6"/><path d="M16 39C-9 39 9 4 16 4S41 39 16 39Z" fill="#ffe49c"/><circle cx="13" cy="17" r="4" fill="#f49868"/><circle cx="20" cy="29" r="5" fill="#bada77"/><ellipse cx="37" cy="26" rx="11" ry="14" fill="#feedc4"/><circle cx="35" cy="24" r="4" fill="#95dcd6"/></svg><b>抱抱小恐龙</b><span>长按恐龙再拖动，放到喜欢的草地上。轻点小恐龙，它又会跟着大恐龙走。</span></div>
+<div><svg viewBox="0 0 52 48"><path d="M3 30Q4 3 24 21T49 16" stroke="#915790" stroke-width="7"/><ellipse cx="26" cy="25" rx="14" ry="12" fill="#ff98b0"/><circle cx="21" cy="23" r="1.3"/><circle cx="31" cy="23" r="1.3"/><path d="M23 28q3 4 6 0"/></svg><b>画个小伙伴</b><span>在草地画条弯弯线，再画条路带它跑。点它换模样，用橡皮擦掉就能重新画。</span></div>
+<div><svg viewBox="0 0 52 48"><circle cx="26" cy="24" r="21" fill="#423e83"/><path d="M32 10A15 15 0 1 0 41 32Q20 34 32 10" stroke="none" fill="#fff195"/><path d="M38 14v10m-5-5h10" stroke="white"/></svg><b>画出一片星空</b><span>连点三下天空，随手画出星座。看看星星落在哪儿。点月亮就能回到白天。</span></div>
+<div><svg viewBox="0 0 52 48"><circle cx="26" cy="24" r="16" stroke-dasharray="4 5" stroke="#c27623" stroke-width="3" fill="#ffdf6a"/><path d="M20 24q6 8 12 0"/></svg><b>画个圈</b><span>天上、水里、草地上，或把小恐龙圈起来。</span></div>
+<div><svg viewBox="0 0 52 48"><path d="M14 28A8 8 0 0 1 12 12A12 12 0 0 1 34 12A9 9 0 0 1 38 29Z" fill="#cbeeff"/><path d="M18 34l-3 5m14-5-3 8m12-8-3 5" stroke="#1686c1" stroke-width="3"/></svg><b>变天气</b><span>点草地，再往天上涂一团。点长大的树，苹果就落下来了。</span></div>
+<div><svg viewBox="0 0 52 48"><path d="M9 23v15h34V23" fill="#ffdf79"/><path d="M4 24 26 6l22 18-4 5L26 15 8 29Z" fill="#fa835c"/></svg><b>搭个家</b><span>画个尖角当屋顶。下雨了，它会跑去哪里？</span></div>
+<div><svg viewBox="0 0 52 48"><path d="M17 4q-5 18 1 40h17Q29 22 36 4" stroke="none" fill="#8bdbf8"/><path d="M4 23q22-13 44 0v9Q26 19 4 32Z" fill="#ffb34b" stroke="#924f22"/></svg><b>去对岸</b><span>横着画过小河。擦掉桥，在对岸画个苹果试试。</span></div>
+</div><p>在河上来回画锯齿，草地上画螺旋。还能试试戳戳恐龙，或者等它打个盹。</p><button id="playNow" class="primary">去画画</button></div><div id="storyHelp"><h2>怎么帮小恐龙过河？</h2><p>用手指或鼠标沿虚线从岸边画到对岸。试试画条弯弯的桥，看看它怎么走。</p><p>选橡皮，擦一下桥就能让小恐龙回到起点。点「重来」清空画面上的笔迹。</p><button class="primary" id="ok">我来试试</button></div></div>
+<div id="setup"><h2>让纸上的画动起来</h2><section id="levels" aria-label="纸上玩法">
+<button aria-pressed="true"><svg viewBox="0 0 32 32"><path d="M3 21Q16 5 29 21v5Q16 11 3 26Z" fill="#e49849" stroke="#704427"/><path d="M4 21V10m24 11V10M4 12q12-11 24 0" stroke="#815734"/></svg>小桥</button>
+<button aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M16 22q6 3 0 8"/><ellipse cx="16" cy="12" rx="9" ry="10" fill="#ff8274" stroke="#a63735"/><path d="M11 11q0-3 3-4" stroke="white"/></svg>气球</button>
+<button aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M6 15v12h20V15" fill="#ffa"/><path d="M2 16 16 3l14 13-3 3L16 9 5 19Z" stroke="#8b4234" fill="#f88045"/><path d="M13 27v-7h6v7" fill="#b97343"/></svg>屋顶</button>
+</section>
+<svg class="example" viewBox="0 0 340 135" aria-label="纸上示例，左边绿色恐龙，中间蓝河，右边红苹果，黑线横跨两岸">
+<defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/></filter></defs>
+<g filter="url(#rough)" fill="none" stroke-linecap="round">
+<path stroke="#63c6ef" stroke-width="47" class="water" d="M168 9q-6 28 2 48t1 69"/><path stroke="#348dd3" stroke-width="5" class="water" d="M151 4Q143 30 153 60t-3 65M180 4q-8 40 3 60t0 60"/>
+<g id="sampleDino"><path fill="#83be46" stroke="#50a134" stroke-width="5" d="M22 69q17 14 29-3L66 48q-2-24 25-18t8 24L83 55Q96 83 80 86V99H69V87H53V99H42V84Q23 80 22 69Z"/><circle cx="84" cy="40" r="3" fill="#263d36"/></g>
+<path id="inkSample" stroke="#70503d" stroke-width="7" d="M115 76 225 66"/>
+<g id="sampleApple"><path fill="#ef4239" stroke="#e13829" stroke-width="3" d="M272 53C245 40 240 84 269 91Q289 96 294 69Q296 47 272 53Z"/><path stroke="#508832" stroke-width="6" d="M271 53q0-15 11-16"/></g>
+</g></svg>
+<p>白纸铺满取景框。左边涂绿色小恐龙，右边涂红苹果，中间画一条竖直的蓝河。用大色块，画圆点也行。</p>
+<p>固定手机，用黑色或棕色粗笔连通两岸，移开手。照片里已有桥会自动出发，也可以用橡皮擦掉动画桥，再用手指画。</p>
+<small>纸上支持这三种玩法，按颜色和形状识别。照片只在本机处理。</small>
+<div id="error" role="alert"></div>
+<button class="primary" id="start"><svg><use href="#cam"/></svg>打开相机</button>
+<button class="secondary" id="pick"><svg><use href="#photo"/></svg>选择照片</button>
+<button id="tryPaper" class="secondary">用示例画纸试试</button><button class="secondary" id="screenStory">在屏幕上跟着画</button><input type="file" accept="image/*" hidden id="upload">
+</div>
+<section id="atlas" hidden>
+<h2>想去哪儿玩？</h2>
+<p>带上恐龙和气球，一起出发吧。</p>
+<div id="places">
+ <button data-zone="meadow"><i></i><span><b>小河草地</b><small>画个太阳，暖暖龙蛋</small></span></button>
+ <button data-zone="reef"><i></i><span><b>珊瑚湾</b><small>打开贝壳，寻找珍珠</small></span></button>
+ <button data-zone="glade"><i></i><span><b>萤火森林</b><small>点亮蘑菇，唤醒夜里的朋友</small></span></button>
+</div>
+<button id="starTrip" hidden><svg viewBox="0 0 32 32"><path d="M16 2 20 11 30 13 23 20 24 30 16 25 7 30 9 20 2 13 12 11Z" fill="#ffdf64" stroke="#fff0ab"/></svg>去星海和朋友们玩</button>
+<footer><span>画里有个世界</span><span>v8.0.0</span></footer>
+</section>
+<section id="magicBox" hidden>
+ <h2>魔法画笔</h2>
+ <button id="openStudio"><svg viewBox="0 0 70 60"><path fill="#ffaeaa" stroke="#863961" stroke-width="3" d="M15 23Q-2 1 16 4Q25 7 31 17Q40 0 52 5Q62 11 54 21Q76 49 41 55Q5 63 6 36Z"/><path d="M24 31v5m19-5v5M30 40q4 6 9 0" stroke="#5c3446" stroke-width="4"/><path stroke="#d29324" fill="#ffdf47" d="M59 2l3 7 6 2-6 4-3 7-3-7-6-4 6-2Z"/></svg><span><b>画个新伙伴</b><small>几笔都行，让它跳进草地</small></span></button>
+ <p class="tip">选一支笔，在画面上画一笔。</p>
+ <div id="spellGrid"></div>
+ <button class="secondary" id="devices">吹气、拍手和摇一摇</button>
+ <small id="memory">场景、伙伴和涂鸦会保存在这个浏览器里。</small>
+</section>
+<section id="studio" hidden>
+ <h2>我的小伙伴</h2>
+ <p class="tip">画一只没见过的小怪兽吧！</p>
+ <div id="sheet"><canvas id="sketch" width="840" height="680" aria-label="小怪兽涂鸦画板"></canvas></div>
+ <div id="pencils"></div>
+ <div class="pair"><button class="secondary" id="undo">撤销一笔</button><button class="primary" id="wake" disabled>叫醒它</button></div>
+ <small id="inkInfo" role="status">它会跟着你画的路线跑。</small>
+</section>
+<section id="senses" hidden>
+ <h2>和小恐龙打招呼</h2>
+ <p class="tip">直接点左边试玩，也可以开启右边的感应。</p>
+ <div class="srow"><button data-act="wind">吹散蒲公英</button><button id="mic">开启麦克风</button></div>
+ <div class="srow"><button data-act="clap">拍手让它跳</button><span>和吹气共用麦克风</span></div>
+ <div class="srow"><button data-act="shake">摇落苹果</button><button id="motion">开启摇动</button></div>
+ <div class="srow"><button data-act="dark">变换昼夜</button><button id="cover">开启遮光</button></div>
+ <p id="senseStatus" role="status">用手遮住后置摄像头，天就黑了。移开手，白天回来。</p>
+ <small>声音和画面只在本机即时分析，不录制、不上传。切到后台或进入纸上玩时自动关闭。</small>
+ <div class="pair"><button class="secondary" id="off">全部关闭</button><button class="primary" id="senseOK">回去玩</button></div>
+</section>
+<section id="fresh" hidden><h2>想从头开始吗？</h2><p>三个场景里的发现、伙伴和涂鸦都会清空。</p><div class="pair"><button class="secondary" id="keep">接着玩</button><button class="primary" id="startOver">重新开始</button></div></section>
+</dialog>
+<script src="shapes.js?v=8.0.0"></script><script src="vision.js?v=8.0.0"></script><script src="scenes.js?v=8.0.0"></script><script src="play.js?v=8.0.0"></script><script src="friends.js?v=8.0.0"></script><script src="balloons.js?v=8.0.0"></script><script src="journey.js?v=8.0.0"></script><script src="forest.js?v=8.0.0"></script><script src="animals.js?v=8.0.0"></script><script src="world.js?v=8.0.0"></script><script src="game.js?v=8.0.0"></script>
+<script src="magic.js?v=8.0.0"></script><script src="land.js?v=8.0.0"></script><script src="senses.js?v=8.0.0"></script></body></html>
